@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Monitor Switcher
+Comment=Change display layout and resolution
+Exec=/home/kamsofts/resolution-gui.sh
+Icon=preferences-desktop-display
+Terminal=false
+Type=Application
+Categories=Settings;HardwareSettings;

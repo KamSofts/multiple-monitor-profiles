@@ -1,0 +1,35 @@
+SOURCE : https://github.com/jadahl/gnome-monitor-config/tree/master
+
+sudo apt update
+sudo apt install git meson gcc libglib2.0-dev libgtk-4-dev libmutter-14-dev
+
+git clone https://github.com/jadahl/gnome-monitor-config.git
+cd gnome-monitor-config
+meson setup build
+meson compile -C build
+
+./build/src/gnome-monitor-config list
+./build/src/gnome-monitor-config set -LpM DP-1 -m 1920x1080@60
+./build/src/gnome-monitor-config set -LM DP-3 -m 2560x1440@143.912 -t left -LpM DP-1 -m 3840x1600@143.998 -x 1440 -y 270 -t normal
+
+Monitor [ HDMI-1 ] ON display-name: Acer Technologies 16"
+  1920x1080@60.000
+  1368x768@59.949
+
+Monitor [ eDP-1 ] ON display-name: Built-in display
+  1920x1080@60.020
+  1368x768@59.882
+
+cd gnome-monitor-config/build/src/
+./gnome-monitor-config set \
+ --logical-monitor --monitor=HDMI-1 \
+ --mode=1368x768@59.949 --tansform=normal \
+ --logical-monitor --primary --monitor=eDP-1 \
+ --mode=1368x768@59.882 --x=1368 --y=0 --transform=normal 
+
+cd gnome-monitor-config/build/src/
+./gnome-monitor-config set \
+ --logical-monitor --monitor=HDMI-1 \
+ --mode=1920x1080@60.000 --tansform=normal \
+ --logical-monitor --primary --monitor=eDP-1 \
+ --mode=1920x1080@60.020 --x=1368 --y=0 --transform=normal 
