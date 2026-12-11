@@ -1,0 +1,53 @@
+sudo nano /etc/default/grub
+    GRUB_CMDLINE_LINUX_DEFAULT="quiet splash video=HDMI-A-1:1368x768M@60"
+sudo update-grub
+
+TO CHECK CONNECTED DISPLAY LIST
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+for p in /sys/class/drm/*/status; \
+ do con=${p%/status}; \
+  echo -n "${con#*/card?-} : "; \
+  cat $p; \
+ done
+
+output like :-
+DP-1 : disconnected
+DP-2 : disconnected
+DP-3 : disconnected
+DP-4 : disconnected
+eDP-1 : connected
+HDMI-A-1 : connected
+
+TO CHECK DISPLAY ON/OFF
+~~~~~~~~~~~~~~~~~~~~~~~
+for p in /sys/class/drm/*/dpms; \
+ do con=${p%/dpms}; \
+  echo -n "${con#*/card?-} : "; \
+  cat $p; \
+ done
+
+output like :-
+DP-1 : Off
+DP-2 : Off
+DP-3 : Off
+DP-4 : Off
+eDP-1 : On
+HDMI-A-1 : On
+
+ANOTHER SIMPLE WAY :
+~~~~~~~~~~~~~~~~~~~~
+grep -H . /sys/class/drm/card*-*/status /sys/class/drm/card*-*/dpms 2>/dev/null
+
+output like :-
+sys/class/drm/card1-DP-1/status:disconnected
+/sys/class/drm/card1-DP-2/status:disconnected
+/sys/class/drm/card1-DP-3/status:disconnected
+/sys/class/drm/card1-DP-4/status:disconnected
+/sys/class/drm/card1-eDP-1/status:connected
+/sys/class/drm/card1-HDMI-A-1/status:connected
+/sys/class/drm/card1-DP-1/dpms:Off
+/sys/class/drm/card1-DP-2/dpms:Off
+/sys/class/drm/card1-DP-3/dpms:Off
+/sys/class/drm/card1-DP-4/dpms:Off
+/sys/class/drm/card1-eDP-1/dpms:On
+/sys/class/drm/card1-HDMI-A-1/dpms:On
